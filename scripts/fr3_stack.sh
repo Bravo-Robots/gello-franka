@@ -12,6 +12,8 @@ GELLO_CONFIG="${GELLO_GELLO_CONFIG:-franka_gello_single_local.yaml}"
 GRIPPER_CONFIG="${GELLO_GRIPPER_CONFIG:-example_fr3_config_franka_hand.yaml}"
 CALIBRATION_TIMEOUT_S="${GELLO_CALIBRATION_TIMEOUT_S:-45}"
 CALIBRATION_RETRIES="${GELLO_CALIBRATION_RETRIES:-2}"
+AUTO_BUILD_WORKSPACE="${GELLO_AUTO_BUILD_WORKSPACE:-1}"
+ROS_SETUP_BASH=""
 
 ARM_PATTERN="ros2 launch franka_fr3_arm_controllers franka_fr3_arm_controllers.launch.py"
 GELLO_PATTERN="ros2 launch franka_gello_state_publisher main.launch.py"
@@ -42,6 +44,7 @@ Environment overrides:
   GELLO_GRIPPER_CONFIG     (default: example_fr3_config_franka_hand.yaml)
   GELLO_CALIBRATION_TIMEOUT_S (default: 45)
   GELLO_CALIBRATION_RETRIES   (default: 2)
+  GELLO_AUTO_BUILD_WORKSPACE  (default: 1; auto-build workspace if setup.bash is missing)
 USAGE
 }
 
@@ -142,6 +145,48 @@ exec_in_container() {
   docker exec "${CONTAINER_NAME}" bash -lc "$1"
 }
 
+detect_ros_setup_bash() {
+  exec_in_container "
+if [ -f '${ROS_WS}/install/setup.bash' ]; then
+  echo '${ROS_WS}/install/setup.bash'
+elif [ -f '${ROS_WS}/install_user/setup.bash' ]; then
+  echo '${ROS_WS}/install_user/setup.bash'
+fi
+"
+}
+
+ensure_ros_workspace_setup() {
+  if [[ -n "${ROS_SETUP_BASH}" ]]; then
+    return
+  fi
+
+  local setup_file
+  setup_file="$(detect_ros_setup_bash || true)"
+  if [[ -n "${setup_file}" ]]; then
+    ROS_SETUP_BASH="${setup_file}"
+    return
+  fi
+
+  if [[ "${AUTO_BUILD_WORKSPACE}" != "1" ]]; then
+    fail "ROS workspace setup not found in ${ROS_WS}/install or ${ROS_WS}/install_user. Build workspace first (colcon build) or set GELLO_AUTO_BUILD_WORKSPACE=1."
+  fi
+
+  log "ROS workspace setup not found. Building workspace inside container..."
+  exec_in_container "
+set -e
+source /opt/ros/humble/setup.bash
+cd '${ROS_WS}'
+colcon build --symlink-install
+"
+
+  setup_file="$(detect_ros_setup_bash || true)"
+  if [[ -z "${setup_file}" ]]; then
+    fail "Workspace build finished but setup.bash still missing in ${ROS_WS}/install and ${ROS_WS}/install_user."
+  fi
+  ROS_SETUP_BASH="${setup_file}"
+  log "Using ROS workspace setup: ${ROS_SETUP_BASH}"
+}
+
 ensure_container_running() {
   if container_running; then
     return
@@ -167,6 +212,7 @@ start_component() {
   local name="$1"
   shift
   local launch_cmd="$*"
+  ensure_ros_workspace_setup
 
   exec_in_container "
 mkdir -p '${LOG_DIR}'
@@ -174,7 +220,7 @@ if [ -f '${STATE_DIR}/${name}.pid' ] && kill -0 \$(cat '${STATE_DIR}/${name}.pid
   exit 0
 fi
 source /opt/ros/humble/setup.bash
-source '${ROS_WS}/install/setup.bash'
+source '${ROS_SETUP_BASH}'
 cd '${ROS_WS}'
 nohup ${launch_cmd} > '${LOG_DIR}/${name}.log' 2>&1 &
 echo \$! > '${STATE_DIR}/${name}.pid'
@@ -212,8 +258,8 @@ cleanup_orphans() {
 pkill -f '[r]os2 launch franka_fr3_arm_controllers franka_fr3_arm_controllers.launch.py' 2>/dev/null || true
 pkill -f '[r]os2 launch franka_gello_state_publisher main.launch.py' 2>/dev/null || true
 pkill -f '[r]os2 launch franka_gripper_manager franka_gripper_client.launch.py' 2>/dev/null || true
-pkill -f '/[w]orkspace/ros2/install/franka_gello_state_publisher/lib/franka_gello_state_publisher/gello_publisher' 2>/dev/null || true
-pkill -f '/[w]orkspace/ros2/install/franka_gripper_manager/lib/franka_gripper_manager/franka_gripper_client' 2>/dev/null || true
+pkill -f '/[w]orkspace/ros2/install(_user)?/franka_gello_state_publisher/lib/franka_gello_state_publisher/gello_publisher' 2>/dev/null || true
+pkill -f '/[w]orkspace/ros2/install(_user)?/franka_gripper_manager/lib/franka_gripper_manager/franka_gripper_client' 2>/dev/null || true
 pkill -f '/[o]pt/ros/humble/lib/controller_manager/ros2_control_node' 2>/dev/null || true
 pkill -f '/[o]pt/ros/humble/franka/franka_gripper/lib/franka_gripper/franka_gripper_node' 2>/dev/null || true
 pkill -f '/[o]pt/ros/humble/lib/joint_state_publisher/joint_state_publisher' 2>/dev/null || true
@@ -225,9 +271,10 @@ rm -f '${STATE_DIR}'/*.pid 2>/dev/null || true
 wait_for_service() {
   local service_name="$1"
   local timeout_s="$2"
+  ensure_ros_workspace_setup
 
   for _ in $(seq 1 "${timeout_s}"); do
-    if exec_in_container "source /opt/ros/humble/setup.bash; source '${ROS_WS}/install/setup.bash'; ros2 service list | grep -Fxq '${service_name}'"; then
+    if exec_in_container "source /opt/ros/humble/setup.bash; source '${ROS_SETUP_BASH}'; ros2 service list | grep -Fxq '${service_name}'"; then
       return 0
     fi
     sleep 1
@@ -248,7 +295,7 @@ run_calibration() {
   local attempt=1
   while [[ "${attempt}" -le "${CALIBRATION_RETRIES}" ]]; do
     log "Calling calibration service (attempt ${attempt}/${CALIBRATION_RETRIES}, timeout ${CALIBRATION_TIMEOUT_S}s)..."
-    if exec_in_container "source /opt/ros/humble/setup.bash; source '${ROS_WS}/install/setup.bash'; timeout ${CALIBRATION_TIMEOUT_S}s ros2 service call ${service_name} std_srvs/srv/Trigger '{}'"; then
+    if exec_in_container "source /opt/ros/humble/setup.bash; source '${ROS_SETUP_BASH}'; timeout ${CALIBRATION_TIMEOUT_S}s ros2 service call ${service_name} std_srvs/srv/Trigger '{}'"; then
       log "Calibration request sent."
       return 0
     fi
