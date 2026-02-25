@@ -1,7 +1,7 @@
 FROM ros:humble-ros-base 
 
+# Install libfranka build dependencies and ROS tooling needed by this workspace.
 RUN apt-get update && apt-get install -y \
-  # Install libfranka build depencencies
   build-essential \
   cmake \
   git \
@@ -9,7 +9,6 @@ RUN apt-get update && apt-get install -y \
   libfmt-dev \
   libpoco-dev \
   ros-humble-pinocchio \
-  # Install ros packages
   python3-colcon-common-extensions \
   python3-colcon-mixin \
   python3-pip \
@@ -63,7 +62,7 @@ mkdir -p /tmp/franka_ros2 && cd /tmp/franka_ros2 && \
   rosdep install --from-paths . --ignore-src -r -y && \
   rm -rf /var/lib/apt/lists/* && \
   colcon build --install-base /opt/ros/humble/franka --cmake-args -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=off  && \
-  cd .. && \ 
+  cd .. && \
   rm -rf /tmp/franka_ros2 && \
   echo "source /opt/ros/humble/franka/setup.bash" >> ~/.bashrc && \
   echo "source /opt/ros/humble/franka/setup.sh" >> ~/.profile'

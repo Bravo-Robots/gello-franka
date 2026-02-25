@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-CONTAINER_NAME="${GELLO_CONTAINER_NAME:-devcontainer-gello-ros2-run}"
+CONTAINER_NAME="${GELLO_CONTAINER_NAME:-}"
+DEFAULT_CONTAINER_NAME="devcontainer-gello-ros2-run"
 ROS_WS="${GELLO_ROS_WS:-/workspace/ros2}"
 STATE_DIR="${GELLO_STACK_STATE_DIR:-/tmp/gello_fr3_stack}"
 LOG_DIR="${STATE_DIR}/logs"
@@ -34,7 +35,7 @@ Commands:
                            Down + up
 
 Environment overrides:
-  GELLO_CONTAINER_NAME     (default: devcontainer-gello-ros2-run)
+  GELLO_CONTAINER_NAME     (optional, auto-detected if omitted)
   GELLO_ROS_WS             (default: /workspace/ros2)
   GELLO_ROBOT_CONFIG       (default: fr3_robot_192_168_1_11.yaml)
   GELLO_GELLO_CONFIG       (default: franka_gello_single_local.yaml)
@@ -90,15 +91,54 @@ ensure_xauth_mount_path() {
   chmod 600 "${xauth_path}" 2>/dev/null || true
 }
 
+resolve_container_name() {
+  if [[ -n "${CONTAINER_NAME}" ]]; then
+    return
+  fi
+
+  if docker ps -a --format '{{.Names}}' | grep -Fxq "${DEFAULT_CONTAINER_NAME}"; then
+    CONTAINER_NAME="${DEFAULT_CONTAINER_NAME}"
+    return
+  fi
+
+  mapfile -t running_candidates < <(docker ps --filter "label=com.docker.compose.service=gello-ros2" --format '{{.Names}}')
+  mapfile -t all_candidates < <(docker ps -a --filter "label=com.docker.compose.service=gello-ros2" --format '{{.Names}}')
+
+  if [[ "${#running_candidates[@]}" -eq 1 ]]; then
+    CONTAINER_NAME="${running_candidates[0]}"
+    log "Auto-detected container ${CONTAINER_NAME}"
+    return
+  fi
+
+  if [[ "${#running_candidates[@]}" -gt 1 ]]; then
+    fail "Multiple running gello-ros2 containers found: ${running_candidates[*]}. Set GELLO_CONTAINER_NAME."
+  fi
+
+  if [[ "${#all_candidates[@]}" -eq 1 ]]; then
+    CONTAINER_NAME="${all_candidates[0]}"
+    log "Auto-detected container ${CONTAINER_NAME}"
+    return
+  fi
+
+  if [[ "${#all_candidates[@]}" -gt 1 ]]; then
+    fail "Multiple gello-ros2 containers found: ${all_candidates[*]}. Set GELLO_CONTAINER_NAME."
+  fi
+
+  CONTAINER_NAME="${DEFAULT_CONTAINER_NAME}"
+}
+
 container_exists() {
+  resolve_container_name
   docker ps -a --format '{{.Names}}' | grep -Fxq "${CONTAINER_NAME}"
 }
 
 container_running() {
+  resolve_container_name
   docker ps --format '{{.Names}}' | grep -Fxq "${CONTAINER_NAME}"
 }
 
 exec_in_container() {
+  resolve_container_name
   docker exec "${CONTAINER_NAME}" bash -lc "$1"
 }
 
@@ -227,6 +267,7 @@ cmd_status() {
     log "Container: ${CONTAINER_NAME} (running)"
   elif container_exists; then
     log "Container: ${CONTAINER_NAME} (stopped)"
+    return
   else
     log "Container: ${CONTAINER_NAME} (missing)"
     return
