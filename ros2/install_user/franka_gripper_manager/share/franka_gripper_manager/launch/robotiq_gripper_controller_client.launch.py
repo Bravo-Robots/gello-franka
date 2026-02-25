@@ -1,0 +1,1 @@
+/home/robot/gello_software/ros2/build_user/franka_gripper_manager/launch/robotiq_gripper_controller_client.launch.py

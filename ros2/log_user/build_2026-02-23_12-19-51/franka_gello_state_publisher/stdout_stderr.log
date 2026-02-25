@@ -1,0 +1,57 @@
+running develop
+Removing /home/robot/gello_software/ros2/install_user/franka_gello_state_publisher/lib/python3.10/site-packages/franka-gello-state-publisher.egg-link (link to .)
+running egg_info
+writing ../../build_user/franka_gello_state_publisher/franka_gello_state_publisher.egg-info/PKG-INFO
+writing dependency_links to ../../build_user/franka_gello_state_publisher/franka_gello_state_publisher.egg-info/dependency_links.txt
+writing entry points to ../../build_user/franka_gello_state_publisher/franka_gello_state_publisher.egg-info/entry_points.txt
+writing requirements to ../../build_user/franka_gello_state_publisher/franka_gello_state_publisher.egg-info/requires.txt
+writing top-level names to ../../build_user/franka_gello_state_publisher/franka_gello_state_publisher.egg-info/top_level.txt
+reading manifest file '../../build_user/franka_gello_state_publisher/franka_gello_state_publisher.egg-info/SOURCES.txt'
+adding license file 'LICENSE'
+writing manifest file '../../build_user/franka_gello_state_publisher/franka_gello_state_publisher.egg-info/SOURCES.txt'
+running build
+running build_py
+creating /home/robot/gello_software/ros2/build_user/franka_gello_state_publisher/build
+creating /home/robot/gello_software/ros2/build_user/franka_gello_state_publisher/build/lib
+creating /home/robot/gello_software/ros2/build_user/franka_gello_state_publisher/build/lib/franka_gello_state_publisher
+copying franka_gello_state_publisher/gello_hardware.py -> /home/robot/gello_software/ros2/build_user/franka_gello_state_publisher/build/lib/franka_gello_state_publisher
+copying franka_gello_state_publisher/gello_publisher.py -> /home/robot/gello_software/ros2/build_user/franka_gello_state_publisher/build/lib/franka_gello_state_publisher
+copying franka_gello_state_publisher/gello_parameter_config.py -> /home/robot/gello_software/ros2/build_user/franka_gello_state_publisher/build/lib/franka_gello_state_publisher
+copying franka_gello_state_publisher/__init__.py -> /home/robot/gello_software/ros2/build_user/franka_gello_state_publisher/build/lib/franka_gello_state_publisher
+creating /home/robot/gello_software/ros2/build_user/franka_gello_state_publisher/build/lib/franka_gello_state_publisher/dynamixel
+copying franka_gello_state_publisher/dynamixel/__init__.py -> /home/robot/gello_software/ros2/build_user/franka_gello_state_publisher/build/lib/franka_gello_state_publisher/dynamixel
+copying franka_gello_state_publisher/dynamixel/driver.py -> /home/robot/gello_software/ros2/build_user/franka_gello_state_publisher/build/lib/franka_gello_state_publisher/dynamixel
+creating /home/robot/gello_software/ros2/build_user/franka_gello_state_publisher/build/lib/franka_gello_state_publisher/dynamixel/motor_configs
+copying franka_gello_state_publisher/dynamixel/motor_configs/xl330.yaml -> /home/robot/gello_software/ros2/build_user/franka_gello_state_publisher/build/lib/franka_gello_state_publisher/dynamixel/motor_configs
+running install
+running install_lib
+creating /home/robot/gello_software/ros2/install_user/franka_gello_state_publisher/lib/python3.10/site-packages/franka_gello_state_publisher
+creating /home/robot/gello_software/ros2/install_user/franka_gello_state_publisher/lib/python3.10/site-packages/franka_gello_state_publisher/dynamixel
+creating /home/robot/gello_software/ros2/install_user/franka_gello_state_publisher/lib/python3.10/site-packages/franka_gello_state_publisher/dynamixel/motor_configs
+copying /home/robot/gello_software/ros2/build_user/franka_gello_state_publisher/build/lib/franka_gello_state_publisher/dynamixel/motor_configs/xl330.yaml -> /home/robot/gello_software/ros2/install_user/franka_gello_state_publisher/lib/python3.10/site-packages/franka_gello_state_publisher/dynamixel/motor_configs
+copying /home/robot/gello_software/ros2/build_user/franka_gello_state_publisher/build/lib/franka_gello_state_publisher/dynamixel/__init__.py -> /home/robot/gello_software/ros2/install_user/franka_gello_state_publisher/lib/python3.10/site-packages/franka_gello_state_publisher/dynamixel
+copying /home/robot/gello_software/ros2/build_user/franka_gello_state_publisher/build/lib/franka_gello_state_publisher/dynamixel/driver.py -> /home/robot/gello_software/ros2/install_user/franka_gello_state_publisher/lib/python3.10/site-packages/franka_gello_state_publisher/dynamixel
+copying /home/robot/gello_software/ros2/build_user/franka_gello_state_publisher/build/lib/franka_gello_state_publisher/gello_hardware.py -> /home/robot/gello_software/ros2/install_user/franka_gello_state_publisher/lib/python3.10/site-packages/franka_gello_state_publisher
+copying /home/robot/gello_software/ros2/build_user/franka_gello_state_publisher/build/lib/franka_gello_state_publisher/gello_publisher.py -> /home/robot/gello_software/ros2/install_user/franka_gello_state_publisher/lib/python3.10/site-packages/franka_gello_state_publisher
+copying /home/robot/gello_software/ros2/build_user/franka_gello_state_publisher/build/lib/franka_gello_state_publisher/gello_parameter_config.py -> /home/robot/gello_software/ros2/install_user/franka_gello_state_publisher/lib/python3.10/site-packages/franka_gello_state_publisher
+copying /home/robot/gello_software/ros2/build_user/franka_gello_state_publisher/build/lib/franka_gello_state_publisher/__init__.py -> /home/robot/gello_software/ros2/install_user/franka_gello_state_publisher/lib/python3.10/site-packages/franka_gello_state_publisher
+byte-compiling /home/robot/gello_software/ros2/install_user/franka_gello_state_publisher/lib/python3.10/site-packages/franka_gello_state_publisher/dynamixel/__init__.py to __init__.cpython-310.pyc
+byte-compiling /home/robot/gello_software/ros2/install_user/franka_gello_state_publisher/lib/python3.10/site-packages/franka_gello_state_publisher/dynamixel/driver.py to driver.cpython-310.pyc
+byte-compiling /home/robot/gello_software/ros2/install_user/franka_gello_state_publisher/lib/python3.10/site-packages/franka_gello_state_publisher/gello_hardware.py to gello_hardware.cpython-310.pyc
+byte-compiling /home/robot/gello_software/ros2/install_user/franka_gello_state_publisher/lib/python3.10/site-packages/franka_gello_state_publisher/gello_publisher.py to gello_publisher.cpython-310.pyc
+byte-compiling /home/robot/gello_software/ros2/install_user/franka_gello_state_publisher/lib/python3.10/site-packages/franka_gello_state_publisher/gello_parameter_config.py to gello_parameter_config.cpython-310.pyc
+byte-compiling /home/robot/gello_software/ros2/install_user/franka_gello_state_publisher/lib/python3.10/site-packages/franka_gello_state_publisher/__init__.py to __init__.cpython-310.pyc
+running install_data
+copying resource/franka_gello_state_publisher -> /home/robot/gello_software/ros2/install_user/franka_gello_state_publisher/share/ament_index/resource_index/packages
+copying package.xml -> /home/robot/gello_software/ros2/install_user/franka_gello_state_publisher/share/franka_gello_state_publisher
+copying config/franka_gello_single_local.yaml -> /home/robot/gello_software/ros2/install_user/franka_gello_state_publisher/share/franka_gello_state_publisher/config
+copying config/example_duo.yaml -> /home/robot/gello_software/ros2/install_user/franka_gello_state_publisher/share/franka_gello_state_publisher/config
+copying config/franka_gello_duo.yaml -> /home/robot/gello_software/ros2/install_user/franka_gello_state_publisher/share/franka_gello_state_publisher/config
+copying config/franka_gello_single.yaml -> /home/robot/gello_software/ros2/install_user/franka_gello_state_publisher/share/franka_gello_state_publisher/config
+copying config/example_single.yaml -> /home/robot/gello_software/ros2/install_user/franka_gello_state_publisher/share/franka_gello_state_publisher/config
+copying launch/main.launch.py -> /home/robot/gello_software/ros2/install_user/franka_gello_state_publisher/share/franka_gello_state_publisher/launch
+running install_egg_info
+Copying ../../build_user/franka_gello_state_publisher/franka_gello_state_publisher.egg-info to /home/robot/gello_software/ros2/install_user/franka_gello_state_publisher/lib/python3.10/site-packages/franka_gello_state_publisher-0.2.0-py3.10.egg-info
+running install_scripts
+Installing gello_publisher script to /home/robot/gello_software/ros2/install_user/franka_gello_state_publisher/lib/franka_gello_state_publisher
+writing list of installed files to '/home/robot/gello_software/ros2/build_user/franka_gello_state_publisher/install.log'

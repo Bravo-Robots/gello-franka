@@ -1,0 +1,20 @@
+# Local runtime config for a single-arm Franka GELLO setup.
+SINGLE:
+  namespace: ""
+  com_port: "usb-1a86_USB_Single_Serial_5B14028818-if00"
+  dynamixel_baudrate: 1000000
+  num_arm_joints: 7
+  joint_signs: [1, -1, 1, -1, 1, 1, 1]
+  gripper: true
+  gripper_invert: false
+  gripper_close_bias: 0.12
+  gripper_use_initial_open_as_reference: true
+  gripper_auto_close_tracking: true
+  gripper_close_tracking_epsilon: 0.01
+  assembly_offsets: [0.000, 0.000, 3.142, 3.142, 3.142, 4.712, 0.000]
+  gripper_range_rad: [1.10, 1.95]
+  dynamixel_torque_enable: [0, 0, 0, 0, 0, 0, 0, 0]
+  dynamixel_goal_position: [0.0, 0.0, 0.0, -1.571, 0.0, 1.571, 0.0, 3.509]
+  dynamixel_kp_p: [30, 60, 0, 30, 0, 0, 0, 50]
+  dynamixel_kp_i: [0, 0, 0, 0, 0, 0, 0, 0]
+  dynamixel_kp_d: [250, 100, 80, 60, 30, 10, 5, 0]

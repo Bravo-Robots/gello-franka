@@ -1,0 +1,232 @@
+[0.095s] DEBUG:colcon:Command line arguments: ['/usr/bin/colcon', '--log-base', 'log_user', 'build', '--symlink-install', '--build-base', 'build_user', '--install-base', 'install_user', '--packages-up-to', 'franka_fr3_arm_controllers', 'franka_gello_state_publisher', 'franka_gripper_manager']
+[0.095s] DEBUG:colcon:Parsed command line arguments: Namespace(log_base='log_user', log_level=None, verb_name='build', build_base='/home/robot/gello_software/ros2/build_user', install_base='/home/robot/gello_software/ros2/install_user', merge_install=False, symlink_install=True, test_result_base=None, continue_on_error=False, executor='parallel', parallel_workers=8, event_handlers=None, ignore_user_meta=False, metas=['./colcon.meta'], base_paths=['.'], packages_ignore=None, packages_ignore_regex=None, paths=None, packages_up_to=['franka_fr3_arm_controllers', 'franka_gello_state_publisher', 'franka_gripper_manager'], packages_up_to_regex=None, packages_above=None, packages_above_and_dependencies=None, packages_above_depth=None, packages_select_by_dep=None, packages_skip_by_dep=None, packages_skip_up_to=None, packages_select_build_failed=False, packages_skip_build_finished=False, packages_select_test_failures=False, packages_skip_test_passed=False, packages_select=None, packages_skip=None, packages_select_regex=None, packages_skip_regex=None, packages_start=None, packages_end=None, allow_overriding=[], cmake_args=None, cmake_target=None, cmake_target_skip_unavailable=False, cmake_clean_cache=False, cmake_clean_first=False, cmake_force_configure=False, ament_cmake_args=None, catkin_cmake_args=None, catkin_skip_building_tests=False, verb_parser=<colcon_defaults.argument_parser.defaults.DefaultArgumentsDecorator object at 0x746d50b2bb20>, verb_extension=<colcon_core.verb.build.BuildVerb object at 0x746d50cd4910>, main=<bound method BuildVerb.main of <colcon_core.verb.build.BuildVerb object at 0x746d50cd4910>>)
+[0.327s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) check parameters
+[0.327s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) check parameters
+[0.327s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) check parameters
+[0.327s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) check parameters
+[0.327s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) discover
+[0.327s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) discover
+[0.328s] INFO:colcon.colcon_core.package_discovery:Crawling recursively for packages in '/home/robot/gello_software/ros2'
+[0.328s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ignore', 'ignore_ament_install']
+[0.328s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore'
+[0.328s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore_ament_install'
+[0.328s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_pkg']
+[0.328s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_pkg'
+[0.328s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_meta']
+[0.328s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_meta'
+[0.328s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ros']
+[0.328s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ros'
+[0.339s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['cmake', 'python']
+[0.339s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'cmake'
+[0.339s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python'
+[0.339s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['python_setup_py']
+[0.339s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python_setup_py'
+[0.339s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extensions ['ignore', 'ignore_ament_install']
+[0.339s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extension 'ignore'
+[0.339s] Level 1:colcon.colcon_core.package_identification:_identify(build) ignored
+[0.339s] Level 1:colcon.colcon_core.package_identification:_identify(build_user) by extensions ['ignore', 'ignore_ament_install']
+[0.339s] Level 1:colcon.colcon_core.package_identification:_identify(build_user) by extension 'ignore'
+[0.339s] Level 1:colcon.colcon_core.package_identification:_identify(build_user) ignored
+[0.339s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extensions ['ignore', 'ignore_ament_install']
+[0.339s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extension 'ignore'
+[0.339s] Level 1:colcon.colcon_core.package_identification:_identify(install) ignored
+[0.340s] Level 1:colcon.colcon_core.package_identification:_identify(install_user) by extensions ['ignore', 'ignore_ament_install']
+[0.340s] Level 1:colcon.colcon_core.package_identification:_identify(install_user) by extension 'ignore'
+[0.340s] Level 1:colcon.colcon_core.package_identification:_identify(install_user) ignored
+[0.340s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extensions ['ignore', 'ignore_ament_install']
+[0.340s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extension 'ignore'
+[0.340s] Level 1:colcon.colcon_core.package_identification:_identify(log) ignored
+[0.340s] Level 1:colcon.colcon_core.package_identification:_identify(log_user) by extensions ['ignore', 'ignore_ament_install']
+[0.340s] Level 1:colcon.colcon_core.package_identification:_identify(log_user) by extension 'ignore'
+[0.340s] Level 1:colcon.colcon_core.package_identification:_identify(log_user) ignored
+[0.340s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['ignore', 'ignore_ament_install']
+[0.340s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'ignore'
+[0.340s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'ignore_ament_install'
+[0.340s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['colcon_pkg']
+[0.340s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'colcon_pkg'
+[0.340s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['colcon_meta']
+[0.340s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'colcon_meta'
+[0.340s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['ros']
+[0.340s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'ros'
+[0.341s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['cmake', 'python']
+[0.341s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'cmake'
+[0.341s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'python'
+[0.341s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['python_setup_py']
+[0.341s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'python_setup_py'
+[0.341s] Level 1:colcon.colcon_core.package_identification:_identify(src/franka_fr3_arm_controllers) by extensions ['ignore', 'ignore_ament_install']
+[0.341s] Level 1:colcon.colcon_core.package_identification:_identify(src/franka_fr3_arm_controllers) by extension 'ignore'
+[0.341s] Level 1:colcon.colcon_core.package_identification:_identify(src/franka_fr3_arm_controllers) by extension 'ignore_ament_install'
+[0.341s] Level 1:colcon.colcon_core.package_identification:_identify(src/franka_fr3_arm_controllers) by extensions ['colcon_pkg']
+[0.341s] Level 1:colcon.colcon_core.package_identification:_identify(src/franka_fr3_arm_controllers) by extension 'colcon_pkg'
+[0.341s] Level 1:colcon.colcon_core.package_identification:_identify(src/franka_fr3_arm_controllers) by extensions ['colcon_meta']
+[0.341s] Level 1:colcon.colcon_core.package_identification:_identify(src/franka_fr3_arm_controllers) by extension 'colcon_meta'
+[0.341s] Level 1:colcon.colcon_core.package_identification:_identify(src/franka_fr3_arm_controllers) by extensions ['ros']
+[0.341s] Level 1:colcon.colcon_core.package_identification:_identify(src/franka_fr3_arm_controllers) by extension 'ros'
+[0.344s] DEBUG:colcon.colcon_core.package_identification:Package 'src/franka_fr3_arm_controllers' with type 'ros.ament_cmake' and name 'franka_fr3_arm_controllers'
+[0.344s] Level 1:colcon.colcon_core.package_identification:_identify(src/franka_gello_state_publisher) by extensions ['ignore', 'ignore_ament_install']
+[0.345s] Level 1:colcon.colcon_core.package_identification:_identify(src/franka_gello_state_publisher) by extension 'ignore'
+[0.345s] Level 1:colcon.colcon_core.package_identification:_identify(src/franka_gello_state_publisher) by extension 'ignore_ament_install'
+[0.345s] Level 1:colcon.colcon_core.package_identification:_identify(src/franka_gello_state_publisher) by extensions ['colcon_pkg']
+[0.345s] Level 1:colcon.colcon_core.package_identification:_identify(src/franka_gello_state_publisher) by extension 'colcon_pkg'
+[0.345s] Level 1:colcon.colcon_core.package_identification:_identify(src/franka_gello_state_publisher) by extensions ['colcon_meta']
+[0.345s] Level 1:colcon.colcon_core.package_identification:_identify(src/franka_gello_state_publisher) by extension 'colcon_meta'
+[0.345s] Level 1:colcon.colcon_core.package_identification:_identify(src/franka_gello_state_publisher) by extensions ['ros']
+[0.345s] Level 1:colcon.colcon_core.package_identification:_identify(src/franka_gello_state_publisher) by extension 'ros'
+[0.346s] DEBUG:colcon.colcon_core.package_identification:Package 'src/franka_gello_state_publisher' with type 'ros.ament_python' and name 'franka_gello_state_publisher'
+[0.346s] Level 1:colcon.colcon_core.package_identification:_identify(src/franka_gripper_manager) by extensions ['ignore', 'ignore_ament_install']
+[0.346s] Level 1:colcon.colcon_core.package_identification:_identify(src/franka_gripper_manager) by extension 'ignore'
+[0.346s] Level 1:colcon.colcon_core.package_identification:_identify(src/franka_gripper_manager) by extension 'ignore_ament_install'
+[0.346s] Level 1:colcon.colcon_core.package_identification:_identify(src/franka_gripper_manager) by extensions ['colcon_pkg']
+[0.346s] Level 1:colcon.colcon_core.package_identification:_identify(src/franka_gripper_manager) by extension 'colcon_pkg'
+[0.346s] Level 1:colcon.colcon_core.package_identification:_identify(src/franka_gripper_manager) by extensions ['colcon_meta']
+[0.346s] Level 1:colcon.colcon_core.package_identification:_identify(src/franka_gripper_manager) by extension 'colcon_meta'
+[0.346s] Level 1:colcon.colcon_core.package_identification:_identify(src/franka_gripper_manager) by extensions ['ros']
+[0.346s] Level 1:colcon.colcon_core.package_identification:_identify(src/franka_gripper_manager) by extension 'ros'
+[0.347s] DEBUG:colcon.colcon_core.package_identification:Package 'src/franka_gripper_manager' with type 'ros.ament_python' and name 'franka_gripper_manager'
+[0.347s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) using defaults
+[0.347s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) discover
+[0.347s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) using defaults
+[0.347s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) discover
+[0.347s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) using defaults
+[0.374s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) check parameters
+[0.374s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) discover
+[0.378s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 276 installed packages in /opt/ros/humble
+[0.387s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) using defaults
+[0.421s] Level 5:colcon.colcon_core.verb:set package 'franka_fr3_arm_controllers' build argument 'cmake_args' from command line to 'None'
+[0.421s] Level 5:colcon.colcon_core.verb:set package 'franka_fr3_arm_controllers' build argument 'cmake_target' from command line to 'None'
+[0.421s] Level 5:colcon.colcon_core.verb:set package 'franka_fr3_arm_controllers' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.421s] Level 5:colcon.colcon_core.verb:set package 'franka_fr3_arm_controllers' build argument 'cmake_clean_cache' from command line to 'False'
+[0.421s] Level 5:colcon.colcon_core.verb:set package 'franka_fr3_arm_controllers' build argument 'cmake_clean_first' from command line to 'False'
+[0.421s] Level 5:colcon.colcon_core.verb:set package 'franka_fr3_arm_controllers' build argument 'cmake_force_configure' from command line to 'False'
+[0.421s] Level 5:colcon.colcon_core.verb:set package 'franka_fr3_arm_controllers' build argument 'ament_cmake_args' from command line to 'None'
+[0.421s] Level 5:colcon.colcon_core.verb:set package 'franka_fr3_arm_controllers' build argument 'catkin_cmake_args' from command line to 'None'
+[0.421s] Level 5:colcon.colcon_core.verb:set package 'franka_fr3_arm_controllers' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.422s] DEBUG:colcon.colcon_core.verb:Building package 'franka_fr3_arm_controllers' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/robot/gello_software/ros2/build_user/franka_fr3_arm_controllers', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/robot/gello_software/ros2/install_user/franka_fr3_arm_controllers', 'merge_install': False, 'path': '/home/robot/gello_software/ros2/src/franka_fr3_arm_controllers', 'symlink_install': True, 'test_result_base': None}
+[0.422s] Level 5:colcon.colcon_core.verb:set package 'franka_gello_state_publisher' build argument 'cmake_args' from command line to 'None'
+[0.422s] Level 5:colcon.colcon_core.verb:set package 'franka_gello_state_publisher' build argument 'cmake_target' from command line to 'None'
+[0.422s] Level 5:colcon.colcon_core.verb:set package 'franka_gello_state_publisher' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.422s] Level 5:colcon.colcon_core.verb:set package 'franka_gello_state_publisher' build argument 'cmake_clean_cache' from command line to 'False'
+[0.422s] Level 5:colcon.colcon_core.verb:set package 'franka_gello_state_publisher' build argument 'cmake_clean_first' from command line to 'False'
+[0.422s] Level 5:colcon.colcon_core.verb:set package 'franka_gello_state_publisher' build argument 'cmake_force_configure' from command line to 'False'
+[0.422s] Level 5:colcon.colcon_core.verb:set package 'franka_gello_state_publisher' build argument 'ament_cmake_args' from command line to 'None'
+[0.422s] Level 5:colcon.colcon_core.verb:set package 'franka_gello_state_publisher' build argument 'catkin_cmake_args' from command line to 'None'
+[0.422s] Level 5:colcon.colcon_core.verb:set package 'franka_gello_state_publisher' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.422s] DEBUG:colcon.colcon_core.verb:Building package 'franka_gello_state_publisher' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/robot/gello_software/ros2/build_user/franka_gello_state_publisher', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/robot/gello_software/ros2/install_user/franka_gello_state_publisher', 'merge_install': False, 'path': '/home/robot/gello_software/ros2/src/franka_gello_state_publisher', 'symlink_install': True, 'test_result_base': None}
+[0.422s] Level 5:colcon.colcon_core.verb:set package 'franka_gripper_manager' build argument 'cmake_args' from command line to 'None'
+[0.422s] Level 5:colcon.colcon_core.verb:set package 'franka_gripper_manager' build argument 'cmake_target' from command line to 'None'
+[0.422s] Level 5:colcon.colcon_core.verb:set package 'franka_gripper_manager' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.422s] Level 5:colcon.colcon_core.verb:set package 'franka_gripper_manager' build argument 'cmake_clean_cache' from command line to 'False'
+[0.422s] Level 5:colcon.colcon_core.verb:set package 'franka_gripper_manager' build argument 'cmake_clean_first' from command line to 'False'
+[0.422s] Level 5:colcon.colcon_core.verb:set package 'franka_gripper_manager' build argument 'cmake_force_configure' from command line to 'False'
+[0.422s] Level 5:colcon.colcon_core.verb:set package 'franka_gripper_manager' build argument 'ament_cmake_args' from command line to 'None'
+[0.422s] Level 5:colcon.colcon_core.verb:set package 'franka_gripper_manager' build argument 'catkin_cmake_args' from command line to 'None'
+[0.422s] Level 5:colcon.colcon_core.verb:set package 'franka_gripper_manager' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.423s] DEBUG:colcon.colcon_core.verb:Building package 'franka_gripper_manager' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/robot/gello_software/ros2/build_user/franka_gripper_manager', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/robot/gello_software/ros2/install_user/franka_gripper_manager', 'merge_install': False, 'path': '/home/robot/gello_software/ros2/src/franka_gripper_manager', 'symlink_install': True, 'test_result_base': None}
+[0.423s] INFO:colcon.colcon_core.executor:Executing jobs using 'parallel' executor
+[0.423s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete
+[0.424s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/home/robot/gello_software/ros2/src/franka_fr3_arm_controllers' with build type 'ament_cmake'
+[0.424s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/robot/gello_software/ros2/src/franka_fr3_arm_controllers'
+[0.428s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_core.shell.bat': Not used on non-Windows systems
+[0.428s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.428s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.431s] INFO:colcon.colcon_ros.task.ament_python.build:Building ROS package in '/home/robot/gello_software/ros2/src/franka_gello_state_publisher' with build type 'ament_python'
+[0.431s] Level 1:colcon.colcon_core.shell:create_environment_hook('franka_gello_state_publisher', 'ament_prefix_path')
+[0.431s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/robot/gello_software/ros2/install_user/franka_gello_state_publisher/share/franka_gello_state_publisher/hook/ament_prefix_path.ps1'
+[0.433s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/robot/gello_software/ros2/install_user/franka_gello_state_publisher/share/franka_gello_state_publisher/hook/ament_prefix_path.dsv'
+[0.433s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/robot/gello_software/ros2/install_user/franka_gello_state_publisher/share/franka_gello_state_publisher/hook/ament_prefix_path.sh'
+[0.434s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.435s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.438s] INFO:colcon.colcon_ros.task.ament_python.build:Building ROS package in '/home/robot/gello_software/ros2/src/franka_gripper_manager' with build type 'ament_python'
+[0.438s] Level 1:colcon.colcon_core.shell:create_environment_hook('franka_gripper_manager', 'ament_prefix_path')
+[0.438s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/robot/gello_software/ros2/install_user/franka_gripper_manager/share/franka_gripper_manager/hook/ament_prefix_path.ps1'
+[0.439s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/robot/gello_software/ros2/install_user/franka_gripper_manager/share/franka_gripper_manager/hook/ament_prefix_path.dsv'
+[0.439s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/robot/gello_software/ros2/install_user/franka_gripper_manager/share/franka_gripper_manager/hook/ament_prefix_path.sh'
+[0.440s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.440s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.445s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/robot/gello_software/ros2/build_user/franka_fr3_arm_controllers': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake /home/robot/gello_software/ros2/src/franka_fr3_arm_controllers -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/robot/gello_software/ros2/install_user/franka_fr3_arm_controllers
+[0.677s] INFO:colcon.colcon_core.task.python.build:Building Python package in '/home/robot/gello_software/ros2/src/franka_gello_state_publisher'
+[0.678s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.678s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.928s] INFO:colcon.colcon_core.task.python.build:Building Python package in '/home/robot/gello_software/ros2/src/franka_gripper_manager'
+[0.929s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.929s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[1.291s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/robot/gello_software/ros2/build_user/franka_gripper_manager': PYTHONPATH=/home/robot/gello_software/ros2/build_user/franka_gripper_manager/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/robot/gello_software/ros2/install_user/franka_gripper_manager/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/robot/gello_software/ros2/build_user/franka_gripper_manager/build --no-deps symlink_data
+[1.295s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/robot/gello_software/ros2/build_user/franka_gello_state_publisher': PYTHONPATH=/home/robot/gello_software/ros2/build_user/franka_gello_state_publisher/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/robot/gello_software/ros2/install_user/franka_gello_state_publisher/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/robot/gello_software/ros2/build_user/franka_gello_state_publisher/build --no-deps symlink_data
+[1.775s] Level 1:colcon.colcon_core.shell:create_environment_hook('franka_gripper_manager', 'pythonpath_develop')
+[1.776s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/robot/gello_software/ros2/build_user/franka_gripper_manager/share/franka_gripper_manager/hook/pythonpath_develop.ps1'
+[1.776s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/robot/gello_software/ros2/build_user/franka_gripper_manager' returned '0': PYTHONPATH=/home/robot/gello_software/ros2/build_user/franka_gripper_manager/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/robot/gello_software/ros2/install_user/franka_gripper_manager/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/robot/gello_software/ros2/build_user/franka_gripper_manager/build --no-deps symlink_data
+[1.777s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/robot/gello_software/ros2/build_user/franka_gripper_manager/share/franka_gripper_manager/hook/pythonpath_develop.dsv'
+[1.777s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/robot/gello_software/ros2/build_user/franka_gripper_manager/share/franka_gripper_manager/hook/pythonpath_develop.sh'
+[1.784s] Level 1:colcon.colcon_core.environment:checking '/home/robot/gello_software/ros2/install_user/franka_gripper_manager' for CMake module files
+[1.784s] Level 1:colcon.colcon_core.environment:checking '/home/robot/gello_software/ros2/install_user/franka_gripper_manager' for CMake config files
+[1.785s] Level 1:colcon.colcon_core.environment:checking '/home/robot/gello_software/ros2/install_user/franka_gripper_manager/lib'
+[1.785s] Level 1:colcon.colcon_core.environment:checking '/home/robot/gello_software/ros2/install_user/franka_gripper_manager/bin'
+[1.785s] Level 1:colcon.colcon_core.environment:checking '/home/robot/gello_software/ros2/install_user/franka_gripper_manager/lib/pkgconfig/franka_gripper_manager.pc'
+[1.785s] Level 1:colcon.colcon_core.environment:checking '/home/robot/gello_software/ros2/install_user/franka_gripper_manager/lib/python3.10/site-packages'
+[1.785s] Level 1:colcon.colcon_core.shell:create_environment_hook('franka_gripper_manager', 'pythonpath')
+[1.785s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/robot/gello_software/ros2/install_user/franka_gripper_manager/share/franka_gripper_manager/hook/pythonpath.ps1'
+[1.786s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/robot/gello_software/ros2/install_user/franka_gripper_manager/share/franka_gripper_manager/hook/pythonpath.dsv'
+[1.786s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/robot/gello_software/ros2/install_user/franka_gripper_manager/share/franka_gripper_manager/hook/pythonpath.sh'
+[1.787s] Level 1:colcon.colcon_core.environment:checking '/home/robot/gello_software/ros2/install_user/franka_gripper_manager/bin'
+[1.787s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(franka_gripper_manager)
+[1.787s] INFO:colcon.colcon_core.shell:Creating package script '/home/robot/gello_software/ros2/install_user/franka_gripper_manager/share/franka_gripper_manager/package.ps1'
+[1.788s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/robot/gello_software/ros2/install_user/franka_gripper_manager/share/franka_gripper_manager/package.dsv'
+[1.789s] INFO:colcon.colcon_core.shell:Creating package script '/home/robot/gello_software/ros2/install_user/franka_gripper_manager/share/franka_gripper_manager/package.sh'
+[1.790s] INFO:colcon.colcon_core.shell:Creating package script '/home/robot/gello_software/ros2/install_user/franka_gripper_manager/share/franka_gripper_manager/package.bash'
+[1.791s] INFO:colcon.colcon_core.shell:Creating package script '/home/robot/gello_software/ros2/install_user/franka_gripper_manager/share/franka_gripper_manager/package.zsh'
+[1.793s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/robot/gello_software/ros2/install_user/franka_gripper_manager/share/colcon-core/packages/franka_gripper_manager)
+[1.809s] Level 1:colcon.colcon_core.shell:create_environment_hook('franka_gello_state_publisher', 'pythonpath_develop')
+[1.810s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/robot/gello_software/ros2/build_user/franka_gello_state_publisher/share/franka_gello_state_publisher/hook/pythonpath_develop.ps1'
+[1.810s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/robot/gello_software/ros2/build_user/franka_gello_state_publisher' returned '0': PYTHONPATH=/home/robot/gello_software/ros2/build_user/franka_gello_state_publisher/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/robot/gello_software/ros2/install_user/franka_gello_state_publisher/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/robot/gello_software/ros2/build_user/franka_gello_state_publisher/build --no-deps symlink_data
+[1.811s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/robot/gello_software/ros2/build_user/franka_gello_state_publisher/share/franka_gello_state_publisher/hook/pythonpath_develop.dsv'
+[1.811s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/robot/gello_software/ros2/build_user/franka_gello_state_publisher/share/franka_gello_state_publisher/hook/pythonpath_develop.sh'
+[1.812s] Level 1:colcon.colcon_core.environment:checking '/home/robot/gello_software/ros2/install_user/franka_gello_state_publisher' for CMake module files
+[1.812s] Level 1:colcon.colcon_core.environment:checking '/home/robot/gello_software/ros2/install_user/franka_gello_state_publisher' for CMake config files
+[1.813s] Level 1:colcon.colcon_core.environment:checking '/home/robot/gello_software/ros2/install_user/franka_gello_state_publisher/lib'
+[1.813s] Level 1:colcon.colcon_core.environment:checking '/home/robot/gello_software/ros2/install_user/franka_gello_state_publisher/bin'
+[1.813s] Level 1:colcon.colcon_core.environment:checking '/home/robot/gello_software/ros2/install_user/franka_gello_state_publisher/lib/pkgconfig/franka_gello_state_publisher.pc'
+[1.814s] Level 1:colcon.colcon_core.environment:checking '/home/robot/gello_software/ros2/install_user/franka_gello_state_publisher/lib/python3.10/site-packages'
+[1.814s] Level 1:colcon.colcon_core.shell:create_environment_hook('franka_gello_state_publisher', 'pythonpath')
+[1.814s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/robot/gello_software/ros2/install_user/franka_gello_state_publisher/share/franka_gello_state_publisher/hook/pythonpath.ps1'
+[1.814s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/robot/gello_software/ros2/install_user/franka_gello_state_publisher/share/franka_gello_state_publisher/hook/pythonpath.dsv'
+[1.815s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/robot/gello_software/ros2/install_user/franka_gello_state_publisher/share/franka_gello_state_publisher/hook/pythonpath.sh'
+[1.816s] Level 1:colcon.colcon_core.environment:checking '/home/robot/gello_software/ros2/install_user/franka_gello_state_publisher/bin'
+[1.816s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(franka_gello_state_publisher)
+[1.816s] INFO:colcon.colcon_core.shell:Creating package script '/home/robot/gello_software/ros2/install_user/franka_gello_state_publisher/share/franka_gello_state_publisher/package.ps1'
+[1.817s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/robot/gello_software/ros2/install_user/franka_gello_state_publisher/share/franka_gello_state_publisher/package.dsv'
+[1.818s] INFO:colcon.colcon_core.shell:Creating package script '/home/robot/gello_software/ros2/install_user/franka_gello_state_publisher/share/franka_gello_state_publisher/package.sh'
+[1.818s] INFO:colcon.colcon_core.shell:Creating package script '/home/robot/gello_software/ros2/install_user/franka_gello_state_publisher/share/franka_gello_state_publisher/package.bash'
+[1.818s] INFO:colcon.colcon_core.shell:Creating package script '/home/robot/gello_software/ros2/install_user/franka_gello_state_publisher/share/franka_gello_state_publisher/package.zsh'
+[1.819s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/robot/gello_software/ros2/install_user/franka_gello_state_publisher/share/colcon-core/packages/franka_gello_state_publisher)
+[1.844s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/robot/gello_software/ros2/build_user/franka_fr3_arm_controllers' returned '1': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake /home/robot/gello_software/ros2/src/franka_fr3_arm_controllers -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/robot/gello_software/ros2/install_user/franka_fr3_arm_controllers
+[1.856s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(franka_fr3_arm_controllers)
+[1.856s] Level 1:colcon.colcon_core.environment:checking '/home/robot/gello_software/ros2/install_user/franka_fr3_arm_controllers' for CMake module files
+[1.856s] Level 1:colcon.colcon_core.environment:checking '/home/robot/gello_software/ros2/install_user/franka_fr3_arm_controllers' for CMake config files
+[1.856s] Level 1:colcon.colcon_core.environment:checking '/home/robot/gello_software/ros2/install_user/franka_fr3_arm_controllers/bin'
+[1.857s] Level 1:colcon.colcon_core.environment:checking '/home/robot/gello_software/ros2/install_user/franka_fr3_arm_controllers/lib/pkgconfig/franka_fr3_arm_controllers.pc'
+[1.857s] Level 1:colcon.colcon_core.environment:checking '/home/robot/gello_software/ros2/install_user/franka_fr3_arm_controllers/lib/python3.10/site-packages'
+[1.857s] Level 1:colcon.colcon_core.environment:checking '/home/robot/gello_software/ros2/install_user/franka_fr3_arm_controllers/bin'
+[1.858s] INFO:colcon.colcon_core.shell:Creating package script '/home/robot/gello_software/ros2/install_user/franka_fr3_arm_controllers/share/franka_fr3_arm_controllers/package.ps1'
+[1.858s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/robot/gello_software/ros2/install_user/franka_fr3_arm_controllers/share/franka_fr3_arm_controllers/package.dsv'
+[1.858s] INFO:colcon.colcon_core.shell:Creating package script '/home/robot/gello_software/ros2/install_user/franka_fr3_arm_controllers/share/franka_fr3_arm_controllers/package.sh'
+[1.859s] INFO:colcon.colcon_core.shell:Creating package script '/home/robot/gello_software/ros2/install_user/franka_fr3_arm_controllers/share/franka_fr3_arm_controllers/package.bash'
+[1.859s] INFO:colcon.colcon_core.shell:Creating package script '/home/robot/gello_software/ros2/install_user/franka_fr3_arm_controllers/share/franka_fr3_arm_controllers/package.zsh'
+[1.859s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/robot/gello_software/ros2/install_user/franka_fr3_arm_controllers/share/colcon-core/packages/franka_fr3_arm_controllers)
+[1.870s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:closing loop
+[1.870s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:loop closed
+[1.870s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete finished with '1'
+[1.870s] DEBUG:colcon.colcon_core.event_reactor:joining thread
+[1.875s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.terminal_notifier': Not used on non-Darwin systems
+[1.875s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.win32': Not used on non-Windows systems
+[1.875s] INFO:colcon.colcon_notification.desktop_notification:Sending desktop notification using 'notify2'
+[1.886s] DEBUG:colcon.colcon_core.event_reactor:joined thread
+[1.886s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/robot/gello_software/ros2/install_user/local_setup.ps1'
+[1.887s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/robot/gello_software/ros2/install_user/_local_setup_util_ps1.py'
+[1.889s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/robot/gello_software/ros2/install_user/setup.ps1'
+[1.890s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/robot/gello_software/ros2/install_user/local_setup.sh'
+[1.891s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/robot/gello_software/ros2/install_user/_local_setup_util_sh.py'
+[1.891s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/robot/gello_software/ros2/install_user/setup.sh'
+[1.892s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/robot/gello_software/ros2/install_user/local_setup.bash'
+[1.892s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/robot/gello_software/ros2/install_user/setup.bash'
+[1.893s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/robot/gello_software/ros2/install_user/local_setup.zsh'
+[1.894s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/robot/gello_software/ros2/install_user/setup.zsh'

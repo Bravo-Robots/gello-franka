@@ -1,0 +1,1 @@
+/home/robot/gello_software/ros2/src/franka_gripper_manager/launch/franka_gripper_client.launch.py

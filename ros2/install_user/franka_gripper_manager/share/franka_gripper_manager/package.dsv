@@ -1,0 +1,9 @@
+source;share/franka_gripper_manager/hook/pythonpath.ps1
+source;share/franka_gripper_manager/hook/pythonpath.dsv
+source;share/franka_gripper_manager/hook/pythonpath.sh
+source;share/franka_gripper_manager/hook/ament_prefix_path.ps1
+source;share/franka_gripper_manager/hook/ament_prefix_path.dsv
+source;share/franka_gripper_manager/hook/ament_prefix_path.sh
+source;../../build_user/franka_gripper_manager/share/franka_gripper_manager/hook/pythonpath_develop.ps1
+source;../../build_user/franka_gripper_manager/share/franka_gripper_manager/hook/pythonpath_develop.dsv
+source;../../build_user/franka_gripper_manager/share/franka_gripper_manager/hook/pythonpath_develop.sh

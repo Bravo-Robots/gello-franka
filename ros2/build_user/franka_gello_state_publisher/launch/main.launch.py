@@ -1,0 +1,1 @@
+/home/robot/gello_software/ros2/src/franka_gello_state_publisher/launch/main.launch.py
