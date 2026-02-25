@@ -1,4 +1,5 @@
 import os
+import glob
 import yaml
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, OpaqueFunction, Shutdown
@@ -14,6 +15,25 @@ def load_yaml(file_path):
         return yaml.safe_load(file)
 
 
+def resolve_com_port(configured_port: str) -> str:
+    if configured_port.startswith("/"):
+        return configured_port
+
+    by_id_port = os.path.join("/dev/serial/by-id", configured_port)
+    if os.path.exists(by_id_port):
+        return by_id_port
+
+    direct_port = os.path.join("/dev", configured_port)
+    if os.path.exists(direct_port):
+        return direct_port
+
+    serial_candidates = sorted(glob.glob("/dev/ttyACM*") + glob.glob("/dev/ttyUSB*"))
+    if len(serial_candidates) == 1:
+        return serial_candidates[0]
+
+    return by_id_port
+
+
 def generate_robot_nodes(context):
     config_file_name = LaunchConfiguration("config_file").perform(context)
     package_config_dir = FindPackageShare("franka_gello_state_publisher").perform(context)
@@ -22,6 +42,7 @@ def generate_robot_nodes(context):
     nodes = []
     for item_name, config in configs.items():
         namespace = config["namespace"]
+        com_port = resolve_com_port(config["com_port"])
         nodes.append(
             Node(
                 package="franka_gello_state_publisher",
@@ -31,12 +52,19 @@ def generate_robot_nodes(context):
                 output="screen",
                 on_exit=Shutdown(),
                 parameters=[
-                    {"com_port": "/dev/serial/by-id/" + config["com_port"]},
+                    {"com_port": com_port},
                     {"gello_name": item_name},
+                    {"dynamixel_baudrate": config.get("dynamixel_baudrate", 57600)},
                     {"num_arm_joints": config["num_arm_joints"]},
                     {"joint_signs": config["joint_signs"]},
                     {"gripper": config["gripper"]},
                     {"gripper_range_rad": config["gripper_range_rad"]},
+                    {"gripper_binary_mode": config.get("gripper_binary_mode", False)},
+                    {
+                        "gripper_binary_deadband_rad": config.get(
+                            "gripper_binary_deadband_rad", 0.01
+                        )
+                    },
                     {"assembly_offsets": config["assembly_offsets"]},
                     {"dynamixel_kp_p": config["dynamixel_kp_p"]},
                     {"dynamixel_kp_i": config["dynamixel_kp_i"]},

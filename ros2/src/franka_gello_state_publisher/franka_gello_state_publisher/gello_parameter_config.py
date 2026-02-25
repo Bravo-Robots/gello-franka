@@ -13,10 +13,13 @@ class GelloParameterConfig:
     """Configuration class for GELLO ROS2 parameters."""
 
     DEFAULT_COM_PORT = "/dev/ttyUSB0"
+    DEFAULT_BAUDRATE = 57600
     DEFAULT_NUM_JOINTS = 7
     DEFAULT_JOINT_SIGNS = [1] * DEFAULT_NUM_JOINTS
     DEFAULT_BEST_OFFSETS = [0.0] * DEFAULT_NUM_JOINTS
     DEFAULT_GRIPPER_RANGE_RAD = (0.0, 0.0)
+    DEFAULT_GRIPPER_BINARY_MODE = False
+    DEFAULT_GRIPPER_BINARY_DEADBAND_RAD = 0.01
     DEFAULT_CONTROL_GAINS = [0] * DEFAULT_NUM_JOINTS
     DEFAULT_GOAL_POSITION = [0.0] * DEFAULT_NUM_JOINTS
 
@@ -39,6 +42,15 @@ class GelloParameterConfig:
                     read_only=True,
                 ),
                 self.DEFAULT_COM_PORT,
+            ),
+            ParameterConfig(
+                ParameterDescriptor(
+                    name="dynamixel_baudrate",
+                    type=ParameterType.PARAMETER_INTEGER,
+                    description="Serial baudrate for Dynamixel communication",
+                    read_only=True,
+                ),
+                self.DEFAULT_BAUDRATE,
             ),
             ParameterConfig(
                 ParameterDescriptor(
@@ -75,6 +87,27 @@ class GelloParameterConfig:
                     read_only=True,
                 ),
                 self.DEFAULT_GRIPPER_RANGE_RAD,
+            ),
+            ParameterConfig(
+                ParameterDescriptor(
+                    name="gripper_binary_mode",
+                    type=ParameterType.PARAMETER_BOOL,
+                    description=(
+                        "If true, use binary gripper mapping based on trigger midpoint "
+                        "(below midpoint: close, above midpoint: open)."
+                    ),
+                    read_only=True,
+                ),
+                self.DEFAULT_GRIPPER_BINARY_MODE,
+            ),
+            ParameterConfig(
+                ParameterDescriptor(
+                    name="gripper_binary_deadband_rad",
+                    type=ParameterType.PARAMETER_DOUBLE,
+                    description="Deadband around trigger midpoint for binary gripper mode.",
+                    read_only=True,
+                ),
+                self.DEFAULT_GRIPPER_BINARY_DEADBAND_RAD,
             ),
             ParameterConfig(
                 ParameterDescriptor(

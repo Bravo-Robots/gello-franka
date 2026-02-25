@@ -3,6 +3,7 @@ from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 from sensor_msgs.msg import JointState
 from std_msgs.msg import Float32
+from std_srvs.srv import Trigger
 from rcl_interfaces.msg import ParameterEvent
 from rclpy.parameter import parameter_value_to_python
 from franka_gello_state_publisher.gello_hardware import GelloHardware, GelloHardwareParams
@@ -30,6 +31,9 @@ class GelloPublisher(Node):
         self.arm_joint_publisher = self.create_publisher(JointState, "gello/joint_states", 10)
         self.gripper_joint_publisher = self.create_publisher(
             Float32, "gripper/gripper_client/target_gripper_width_percent", 10
+        )
+        self.calibrate_gripper_service = self.create_service(
+            Trigger, "~/calibrate_gripper_open", self.calibrate_gripper_open_callback
         )
 
         # Subscribe to parameter events to allow dynamic updates of parameters
@@ -75,6 +79,16 @@ class GelloPublisher(Node):
         gripper_joint_states.data = gripper_position
         self.arm_joint_publisher.publish(arm_joint_states)
         self.gripper_joint_publisher.publish(gripper_joint_states)
+
+    def calibrate_gripper_open_callback(
+        self, request: Trigger.Request, response: Trigger.Response
+    ) -> Trigger.Response:
+        """Set current trigger position as the midpoint reference for binary mapping."""
+        del request
+        self.gello_hardware.calibrate_gripper_open_reference()
+        response.success = True
+        response.message = "Gripper trigger midpoint calibrated from current position."
+        return response
 
     def destroy_node(self) -> None:
         """Override the destroy_node method to disable torque mode before shutting down."""

@@ -14,11 +14,16 @@
 
 #pragma once
 
+#include <array>
+#include <atomic>
 #include <Eigen/Eigen>
 #include <controller_interface/controller_interface.hpp>
+#include <memory>
 #include <rclcpp/rclcpp.hpp>
 #include <sensor_msgs/msg/joint_state.hpp>
 #include <string>
+#include <std_srvs/srv/trigger.hpp>
+#include <vector>
 #include "franka_fr3_arm_controllers/motion_generator.hpp"
 
 using CallbackReturn = rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn;
@@ -54,9 +59,21 @@ class JointImpedanceController : public controller_interface::ControllerInterfac
   double k_alpha_;
   bool move_to_start_position_finished_{false};
   bool motion_generator_initialized_{false};
+  bool tracking_enabled_{false};
+  bool calibration_done_{false};
+  Vector7d gello_joint_offset_{Vector7d::Zero()};
+  Vector7d last_commanded_q_goal_{Vector7d::Zero()};
+  bool command_goal_initialized_{false};
+  std::atomic<bool> calibration_requested_{false};
+  std::array<bool, 7> invert_gello_joint_{{false, false, false, false, false, false, false}};
+  std::array<bool, 7> limit_calibrated_joint_{{false, false, false, false, false, false, false}};
+  double max_teleop_joint_velocity_{0.25};  // rad/s
+  double limit_calibration_tolerance_{0.2};  // rad
   rclcpp::Time start_time_;
   std::unique_ptr<MotionGenerator> motion_generator_;
   rclcpp::Subscription<sensor_msgs::msg::JointState>::SharedPtr joint_state_subscriber_ = nullptr;
+  rclcpp::Service<std_srvs::srv::Trigger>::SharedPtr calibration_service_ = nullptr;
+  rclcpp::Client<std_srvs::srv::Trigger>::SharedPtr gripper_calibration_client_ = nullptr;
   bool gello_position_values_valid_ = false;
   std::array<double, 7> gello_position_values_{0, 0, 0, 0, 0, 0, 0};
   rclcpp::Time last_joint_state_time_;
@@ -67,6 +84,9 @@ class JointImpedanceController : public controller_interface::ControllerInterfac
   void updateJointStates_();
   void validateGelloPositions_(const sensor_msgs::msg::JointState& msg);
   void jointStateCallback_(const sensor_msgs::msg::JointState msg);
+  void requestGripperTriggerCalibration_();
+  double mappedGelloPosition_(size_t joint_index) const;
+  Vector7d limitGoalVelocity_(const Vector7d& desired_q_goal, double dt_seconds);
 };
 
 }  // namespace franka_fr3_arm_controllers

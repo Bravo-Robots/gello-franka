@@ -10,10 +10,13 @@ class GelloHardwareParams(TypedDict):
 
     com_port: str
     gello_name: str
+    dynamixel_baudrate: int
     num_arm_joints: int
     joint_signs: List[int]
     gripper: bool
     gripper_range_rad: List[float]
+    gripper_binary_mode: bool
+    gripper_binary_deadband_rad: float
     assembly_offsets: List[float]
     dynamixel_kp_p: List[int]
     dynamixel_kp_i: List[int]
@@ -140,16 +143,27 @@ class GelloHardware:
         self._logger = logger
         self._com_port = hardware_config["com_port"]
         self._gello_name = hardware_config["gello_name"]
+        self._dynamixel_baudrate = hardware_config["dynamixel_baudrate"]
         self._num_arm_joints = hardware_config["num_arm_joints"]
         self._joint_signs = np.array(hardware_config["joint_signs"])
         self._gripper = hardware_config["gripper"]
         self._num_total_joints = self._num_arm_joints + (1 if self._gripper else 0)
         self._gripper_range_rad = hardware_config["gripper_range_rad"]
+        self._gripper_binary_mode = hardware_config["gripper_binary_mode"]
+        self._gripper_binary_deadband_rad = max(
+            0.0, float(hardware_config["gripper_binary_deadband_rad"])
+        )
         self._assembly_offsets = np.array(hardware_config["assembly_offsets"])
 
         self._initialize_driver()
 
-        self._initial_arm_joints_raw = self._driver.get_joints()[: self._num_arm_joints]
+        initial_joints_raw = self._driver.get_joints()
+        self._initial_arm_joints_raw = initial_joints_raw[: self._num_arm_joints]
+        self._initial_gripper_joint_raw = (
+            float(initial_joints_raw[-1]) if self._gripper else 0.0
+        )
+        self._gripper_midpoint_raw = self._initial_gripper_joint_raw
+        self._last_gripper_binary_command = 1.0
 
         # Normalize the raw joint positions initially. After this, all position updates will be done
         # incrementally to maintain continuity.
@@ -182,7 +196,9 @@ class GelloHardware:
     def _initialize_driver(self) -> None:
         """Initialize dynamixel driver with joint IDs and port."""
         joint_ids = list(range(1, self._num_total_joints + 1))
-        self._driver = DynamixelDriver(joint_ids, port=self._com_port, baudrate=57600)
+        self._driver = DynamixelDriver(
+            joint_ids, port=self._com_port, baudrate=self._dynamixel_baudrate
+        )
 
     def _initialize_parameters(self) -> None:
         """Write all dynamixel configuration parameters to hardware."""
@@ -230,8 +246,8 @@ class GelloHardware:
         """
         Calculate arm joint positions from raw positions.
 
-        Applies deltas to previous positions to maintain continuity and clamps
-        to the robot's joint limits.
+        Applies deltas to previous positions to maintain continuity.
+        Safety clamping to FR3 limits is applied in the teleop controller.
         """
         # Compute joint position deltas and apply to previous processed positions
         arm_joints_delta = (arm_joints_raw - self._prev_arm_joints_raw) * self._joint_signs
@@ -241,20 +257,35 @@ class GelloHardware:
         self._prev_arm_joints = arm_joints.copy()
         self._prev_arm_joints_raw = arm_joints_raw.copy()
 
-        arm_joints_clipped = np.clip(
-            arm_joints, self.JOINT_POSITION_LIMITS[:, 0], self.JOINT_POSITION_LIMITS[:, 1]
-        )
-        return arm_joints_clipped
+        return arm_joints
 
     def process_gripper_position(self, gripper_position_raw: float) -> float:
         """Convert and clamp raw gripper position to percentage (0-1). Return 0.0 if no gripper is present."""
         if not self._gripper:
             return 0.0
+        if self._gripper_binary_mode:
+            trigger_delta = gripper_position_raw - self._gripper_midpoint_raw
+            if abs(trigger_delta) <= self._gripper_binary_deadband_rad:
+                return self._last_gripper_binary_command
+
+            # Binary mapping around calibrated midpoint: below midpoint closes, above opens.
+            self._last_gripper_binary_command = 1.0 if trigger_delta > 0.0 else 0.0
+            return self._last_gripper_binary_command
+
         gripper_position_percent = (gripper_position_raw - self._gripper_range_rad[0]) / (
             self._gripper_range_rad[1] - self._gripper_range_rad[0]
         )
         gripper_position_clipped = max(0.0, min(1.0, gripper_position_percent))
         return gripper_position_clipped
+
+    def calibrate_gripper_open_reference(self) -> None:
+        """Calibrate trigger midpoint from current raw position for binary gripper mapping."""
+        if not self._gripper:
+            return
+
+        joints_raw = self._driver.get_joints()
+        self._gripper_midpoint_raw = float(joints_raw[-1])
+        self._last_gripper_binary_command = 1.0
 
     def disable_torque(self) -> None:
         """Disable torque on all joints."""

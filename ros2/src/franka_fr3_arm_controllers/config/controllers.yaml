@@ -16,19 +16,23 @@
   joint_impedance_controller:
     ros__parameters:
       k_alpha: 0.99
+      invert_gello_joints: [4, 6]
+      limit_calibrated_joints: [0]
+      limit_calibration_tolerance: 0.30
+      max_teleop_joint_velocity: 0.00
       k_gains:
-        - 240.0
-        - 240.0
-        - 240.0
-        - 240.0
-        - 100.0
-        - 60.0
-        - 20.0
+        - 120.0
+        - 120.0
+        - 120.0
+        - 110.0
+        - 70.0
+        - 45.0
+        - 18.0
       d_gains:
-        - 20.0
-        - 20.0
-        - 20.0
-        - 10.0
-        - 10.0
-        - 10.0
-        - 5.0
+        - 28.0
+        - 28.0
+        - 28.0
+        - 24.0
+        - 16.0
+        - 12.0
+        - 8.0

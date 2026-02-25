@@ -44,6 +44,40 @@ We recommend working inside the provided VS-Code Dev-Container for a seamless de
 
 To start the Dev-Container, open the `ros2` sub-folder of this repository (not the entire `gello_software` folder) in VS Code. If prompted, select **"Reopen in Container"** to launch the workspace inside the Dev-Container. If you are not prompted, open the Command Palette (`Ctrl+Shift+P`) and select **"Dev Containers: Reopen in Container"**. Building the container for the first time will take a few minutes. For more information, refer to the [VS-Code Dev-Containers documentation](https://code.visualstudio.com/docs/devcontainers/containers).
 
+#### Fresh Computer Bring-Up (Ubuntu/Debian, no ROS stack launch)
+
+Use these helper scripts from the repository root:
+
+```bash
+cd ~/gello_software
+./scripts/setup_devcontainer_host.sh
+./scripts/verify_devcontainer_host.sh
+```
+
+Then open only the ROS workspace folder in VS Code:
+
+```bash
+code ~/gello_software/ros2
+```
+
+In VS Code, run: `Dev Containers: Reopen in Container`.
+
+Validation checks:
+
+1. `docker ps` shows a running devcontainer.
+2. You do not see a `/tmp/.docker.xauth` mount type error.
+3. Inside container terminal, `/workspace/ros2` exists:
+   ```bash
+   pwd
+   ls /workspace/ros2
+   ```
+
+If your local container name differs from defaults used by helper scripts, override it:
+
+```bash
+GELLO_CONTAINER_NAME=<actual_container_name> /home/<user>/gello_software/scripts/fr3_stack.sh status
+```
+
 If you choose not to use the Dev-Container, please refer to the [Local Setup](#option-2-local-setup) section below for manual installation instructions.
 
 > 💡 **Hint:**  
@@ -286,4 +320,3 @@ If this helps, you can add a permanent udev rule:
 ## Acknowledgements
 The source code for the Robotiq gripper control is based on
 [ros2_robotiq_gripper](https://github.com/PickNikRobotics/ros2_robotiq_gripper.git), licensed under the BSD 3-Clause license.
-

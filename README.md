@@ -58,6 +58,10 @@ python scripts/launch.py
 ### ROS 2 Support
 
 > **Note:** GELLO also supports ROS 2 Humble for the Franka FR3 robot. See the [ROS 2-specific README](ros2/README.md) in the `ros2` directory.
+>
+> For fresh Ubuntu/Debian machines, host prep helpers are available at:
+> - `scripts/setup_devcontainer_host.sh`
+> - `scripts/verify_devcontainer_host.sh`
 
 ## Hardware Configuration
 
